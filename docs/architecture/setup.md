@@ -15,6 +15,7 @@ the table below is added by hand, when the rule that needs it applies.
 |---|---|---|
 | Does this playground import through `@api`? | It has a `src/api/` — so, always, from the first import onward. Add the alias in **three** files before writing that import | ↓ What the scaffold leaves for you |
 | Does this enum have to exist at runtime? | A `z.enum()` or a rendered set of choices needs the members as an array → the generated zod enum's `.options` already carries them | ↓ Contract and type generation |
+| `storybook.lock` appeared or conflicts | Never a file to edit — commit what Storybook wrote; on a conflict keep `main`'s copy | ↓ The Storybook record |
 | A `resolve` change did not take effect | `dedupe` already set → stop editing config and clear the caches first | ↓ When a resolve change does not take |
 
 ## What the scaffold leaves for you
@@ -117,6 +118,24 @@ contract ([ADR 0013](../adr/0013-single-generator-hand-rolled-mock-typing.md)).
 
 **Type safety:** `vite-plugin-checker` runs `tsc` during dev, so mismatches between the
 schema and handler/API code surface as errors in the terminal and browser overlay.
+
+## The Storybook record
+
+Storybook creates `.storybook/storybook.lock` the first time `storybook dev`,
+`storybook build` or `pnpm test` runs in a playground that has none. It is a history
+record, not a lockfile: it pins no version, and it does not have to match the version in
+the shared catalog.
+
+- **Commit it** with the change that made it appear. For a new playground that is the
+  first test run. CI never creates it, so it has to come from a local run.
+- **Never edit it or copy it from another playground.** It carries a checksum and that
+  playground's own dates.
+- **On a merge conflict, keep `main`'s copy whole.** Combining both sides breaks the
+  checksum.
+
+A diff after `storybook upgrade` is expected and gets committed; `pnpm update` leaves the
+file alone. Why it is not ignored:
+[ADR 0018](../adr/0018-storybook-lock-is-committed.md).
 
 ## When a `resolve` change does not take
 

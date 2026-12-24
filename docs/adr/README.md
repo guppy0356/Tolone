@@ -58,6 +58,7 @@ Status becomes `Superseded by ADR N` rather than being edited.
 | [0015](./0015-scaffold-writes-typed-http.md) | The scaffold writes typed-http, and its methods come from the contract | Accepted |
 | [0016](./0016-immature-transitive-pin-waits-with-an-issue.md) | A transitive version still under `minimumReleaseAge` is waited out, and every such stop gets an Issue | Accepted |
 | [0017](./0017-chromium-installed-by-root-postinstall.md) | `pnpm install` installs the Chromium that the installed Playwright expects | Accepted |
+| [0018](./0018-storybook-lock-is-committed.md) | `storybook.lock` is committed and only Storybook writes it | Accepted |
 
 ¹ 0012's type-source sub-decision (openapi-typescript remains beside typed-openapi) is
 superseded by 0013; its decision — the generated validating client — stands.

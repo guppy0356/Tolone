@@ -100,6 +100,7 @@ to read for it.
 | `*.test.tsx` | [Testing overview](./testing/overview.md) · [Component tests](./testing/component.md) · [Hook tests](./testing/hook.md) · [Test wiring](./testing/wiring.md) |
 | `src/mocks/handlers.ts` | [Mocking](./mocking.md) |
 | `public/mockServiceWorker.js` | [Mocking](./mocking.md#the-worker-script) |
+| `.storybook/storybook.lock` | [Setup](./setup.md#the-storybook-record) |
 | a new page directory | [Directory structure](./conventions/directory-structure.md) · [Naming](./conventions/naming.md) |
 | a new playground | [Setup](./setup.md) |
 

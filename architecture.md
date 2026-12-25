@@ -1,39 +1,39 @@
-# Architecture
+# アーキテクチャ
 
-Container + Presentational Component. This file is the whole guide.
+Container + Presentational Component。このファイルがガイドのすべて。
 
-## The shape
+## 形
 
 ```
 API → Queries → Container (+ container hook) → Component (+ component hook)
 ```
 
-Two shared files per resource, then per page a Container and a Component, each with one
-hook. The container hook holds server state. The component hook holds local UI state.
-The Container itself holds nothing: it exists to call the container hook from outside the
-Component, so the Component renders from props alone.
+リソースごとに共有ファイルが 2 つある。その先はページごとに Container と Component が
+あり、それぞれ hook を 1 つ持つ。container hook はサーバー状態を持つ。component hook は
+ローカルの UI 状態を持つ。Container 自身は何も持たない。Component の外から container
+hook を呼ぶためにあり、そのおかげで Component は props だけで描画できる。
 
-## The layers
+## レイヤー
 
-In the order data reaches them.
+データが届く順に並べる。
 
-| Layer | File | Purpose |
+| レイヤー | ファイル | 役割 |
 |---|---|---|
-| API | `src/api/{Resource}.api.ts` | HTTP calls and contract types, generated from OpenAPI |
-| Queries | `src/api/{Resource}.queries.ts` | `queryOptions()` factory: key, fetch function and shared options per query |
-| Container hook | `{Page}.container.hook.ts` | Server state: `useQuery` and `useMutation`. One per page |
-| Route | `{Page}.route.ts` | The page's URL: path, spread route options, and the Container. Attached last |
-| URL schema | `{Page}.search.ts` | zod schema for the page's search params; defaults are stripped from the address. Pages with state in the URL only |
-| Container | `{Page}.container.tsx` | Calls the container hook, reads the URL, passes fields to the Component as props |
-| Component | `{Page}.component.tsx` | Rendering, loading UI, navigation. Calls the component hook |
-| Component hook | `{Page}.component.hook.ts` | Local UI state, handlers, memoized view model |
-| View model | `{Page}.view-model.ts` | Pure functions from contract types to display shapes. Only when the translation carries a decision |
-| Form schema | `{Page}.schema.ts` | zod validation schema and the form-values type. Pages that validate a form |
+| API | `src/api/{Resource}.api.ts` | HTTP 呼び出しと、OpenAPI から生成した契約の型 |
+| Queries | `src/api/{Resource}.queries.ts` | `queryOptions()` のファクトリ。クエリごとにキー、取得関数、共有オプションをまとめる |
+| Container hook | `{Page}.container.hook.ts` | サーバー状態。`useQuery` と `useMutation`。ページごとに 1 つ |
+| Route | `{Page}.route.ts` | ページの URL。パス、スプレッドで渡す route options、Container。最後に取り付ける |
+| URL schema | `{Page}.search.ts` | ページの search params の zod スキーマ。既定値はアドレスから取り除く。URL に状態を持つページだけ |
+| Container | `{Page}.container.tsx` | container hook を呼び、URL を読み、フィールドを props として Component に渡す |
+| Component | `{Page}.component.tsx` | 描画、ローディング表示、ナビゲーション。component hook を呼ぶ |
+| Component hook | `{Page}.component.hook.ts` | ローカルの UI 状態、ハンドラ、メモ化した view model |
+| View model | `{Page}.view-model.ts` | 契約の型から表示用の形への純関数。変換に判断が含まれるときだけ |
+| Form schema | `{Page}.schema.ts` | zod の検証スキーマとフォーム値の型。フォームを検証するページだけ |
 
-API and Queries live in `src/api/` and are shared by every page. The rest live in
-`src/features/{feature}/{Page}/` and belong to that page.
+API と Queries は `src/api/` にあり、すべてのページで共有する。残りは
+`src/features/{feature}/{Page}/` にあり、そのページのものになる。
 
-## Data flow
+## データの流れ
 
 ```
 read    server → API → Queries → container hook → Container → Component → component hook (+ view model) → screen
@@ -41,5 +41,5 @@ write   screen → component hook (+ form schema) → container-hook action → 
 url     Component (navigate, Link) → URL → Container (useParams, useSearch) → container hook params
 ```
 
-Container-hook actions reach the component hook as props through the Container. The
-component hook never calls the container hook, and is called only inside the Component.
+container hook のアクションは、Container を通って props として component hook に届く。
+component hook は container hook を呼ばず、Component の中でだけ呼ばれる。

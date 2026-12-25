@@ -22,7 +22,7 @@ hook を呼ぶためにあり、そのおかげで Component は props だけで
 | API | `src/api/{Resource}.api.ts` | HTTP 呼び出しと、OpenAPI から生成した契約の型 |
 | Queries | `src/api/{Resource}.queries.ts` | `queryOptions()` のファクトリ。クエリごとにキー、取得関数、共有オプションをまとめる |
 | Container hook | `{Page}.container.hook.ts` | サーバー状態。`useQuery` と `useMutation`。ページごとに 1 つ |
-| Route | `{Page}.route.ts` | ページの URL。パス、スプレッドで渡す route options、Container。最後に取り付ける |
+| Route | `{Page}.route.ts` | ページの URL。パス、スプレッドで渡す route options、Container |
 | URL schema | `{Page}.search.ts` | ページの search params の zod スキーマ。既定値は URL から取り除く。URL に状態を持つページだけ |
 | Container | `{Page}.container.tsx` | container hook を呼び、URL を読み、フィールドを props として Component に渡す |
 | Component | `{Page}.component.tsx` | 描画、ローディング表示、ナビゲーション。component hook を呼ぶ |

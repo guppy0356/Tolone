@@ -63,8 +63,14 @@ pnpm --filter @tolone/<name> dev         # 開発サーバー → http://localho
 pnpm --filter @tolone/<name> storybook   # story のカタログ → http://localhost:6006
 pnpm --filter @tolone/<name> test        # playground 1 つ
 pnpm test                                # すべての playground
+pnpm check <name>                        # 型検査、lint、ビルドを順に実行する
 pnpm new:playground <name>               # 新しい playground の雛形を作る
 ```
+
+lint は oxlint で、React の hooks のルール 2 つ（`rules-of-hooks` と `exhaustive-deps`）
+だけを検査する。コミット時には、コミットに含まれる playground の `.ts` と `.tsx` に
+かかる。古い playground には `[mutation.mutateAsync]` を依存配列に書いた箇所が残って
+いて、`pnpm check` で `exhaustive-deps` の違反として出る。
 
 stories は見た目のカタログで、すべての状態を `args` で表し、`play` は書かない。
 振る舞いは `*.test.{ts,tsx}` に書き、Vitest のブラウザモード（Playwright の Chromium。
@@ -98,6 +104,7 @@ architecture.md に従って実装してください。
 - MSW v3（モックのハンドラは、手書きの `typed-http` ヘルパーで契約に合わせて型を付ける）
 - typed-openapi（`src/openapi.yaml` → zod スキーマと、検証付きのクライアント `src/lib/api.gen.ts`）
 - vite-plugin-checker（開発サーバーでの型検査）
+- oxlint（React の hooks のルール 2 つだけを検査する）
 - ky（生成されたクライアントが HTTP 通信に使う）
 - react-hook-form + zod（フォームの検証）
 - Vitest（@storybook/addon-vitest と vitest-browser-react によるブラウザモード。jsdom は使わない）

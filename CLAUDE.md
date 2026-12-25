@@ -52,7 +52,6 @@ Once a feature is working end-to-end, if a single Component contains multiple di
 ## Workspace Layout
 
 - `playgrounds/` — feature playgrounds (each is a Vite React app)
-- `packages/tailwind/` — shared TailwindCSS base styles
 - `scripts/` — playground scaffold and MSW worker sync
 - `docs/architecture/` — full architecture specification (authoritative reference)
 - `docs/adr/` — architecture decision records (why a convention is what it is; revisit triggers)

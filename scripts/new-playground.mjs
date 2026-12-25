@@ -65,7 +65,6 @@ const packageJson = `{
     "@storybook/addon-vitest": "catalog:",
     "@storybook/react-vite": "catalog:",
     "@tailwindcss/vite": "catalog:",
-    "@tolone/tailwind": "workspace:*",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
@@ -255,7 +254,7 @@ enableMocking().then(() => {
 });
 `;
 
-const appCss = `@import "@tolone/tailwind/base.css";
+const appCss = `@import "tailwindcss";
 `;
 
 const viteEnvDts = `/// <reference types="vite/client" />

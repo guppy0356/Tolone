@@ -1,6 +1,5 @@
 packages:
   - playgrounds/*
-  - packages/*
 
 catalog:
   '@hookform/resolvers': ^7.0.22

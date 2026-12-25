@@ -45,7 +45,6 @@ The layer table, the wiring rules and the conventions are in
 ├── docs/
 │   ├── architecture/         # The guide — single source of truth (start at overview.md)
 │   └── adr/                  # Why a rule is what it is, and when to revisit it
-├── packages/tailwind/        # Shared TailwindCSS base styles
 ├── playgrounds/              # One app per experiment (todo, blog, incident-board, …)
 └── scripts/new-playground.mjs
 ```

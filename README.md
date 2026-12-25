@@ -3,21 +3,18 @@
 A pnpm monorepo for working out one React architecture — Container + Presentational
 Component — by building against it.
 
-**The deliverable is [docs/architecture/](./docs/architecture/overview.md), not the apps.**
+**The deliverable is [architecture.md](./architecture.md), not the apps.**
 Each playground under `playgrounds/` is a small application built to put the guide
 under pressure: a list whose filters live in the URL, a form that navigates away on
 save, a page reading two resources at once. Where a build hesitates, the guide was
-unclear — so the guide is revised, and sometimes a rule is retracted. A decision a
-reader would want to challenge gets an [ADR](./docs/adr/) carrying the options
-considered and the conditions for revisiting it.
+unclear — so the guide is revised, and sometimes a rule is retracted.
 
 Two things follow:
 
 - **Every playground lags the guide, including the newest one.** Each is a snapshot
   of what the guide said when it was built. Develop from the guide; never copy a
   playground.
-- **A gap found while building belongs in the guide** — written once, as a
-  principle — not in a comment, a second example, or a warning.
+- **A gap found while building belongs in the guide**, not in a comment or a warning.
 
 ## Architecture
 
@@ -34,17 +31,15 @@ The Container holds no state. It exists to call the container hook from *outside
 the Component, which keeps the Component renderable from props alone — and therefore
 catalogable in Storybook and testable without a QueryClient or a server.
 
-The layer table, the wiring rules and the conventions are in
-[docs/architecture/](./docs/architecture/overview.md).
+The layer table and the data flow are in [architecture.md](./architecture.md).
 
 ## Layout
 
 ```
 .
 ├── .claude/skills/           # Repo workflows, loaded on demand
-├── docs/
-│   ├── architecture/         # The guide — single source of truth (start at overview.md)
-│   └── adr/                  # Why a rule is what it is, and when to revisit it
+├── AGENTS.md                 # Instructions for coding agents
+├── architecture.md           # The guide — single source of truth
 ├── playgrounds/              # One app per experiment (todo, blog, incident-board, …)
 └── scripts/new-playground.mjs
 ```
@@ -78,9 +73,8 @@ in `*.test.{ts,tsx}`, run by Vitest in browser mode (Playwright Chromium, no jsd
 
 `new:playground` writes the Vite app, one Storybook project, a starter story, a
 `src/openapi.yaml` with no paths yet, and the generated client wired in
-`src/lib/api-client.ts`. What it deliberately leaves for you — the `@api` alias, the
-`unit` Vitest project, `react-hook-form` — is listed under
-[Setup](./docs/architecture/setup.md#what-the-scaffold-leaves-for-you).
+`src/lib/api-client.ts`. It deliberately leaves three things for you: the `@api`
+alias, the `unit` Vitest project and `react-hook-form`.
 
 ## Sample Prompts for Claude
 
@@ -94,7 +88,7 @@ Features:
 - Filter by tags
 
 Scaffold with `pnpm new:playground bookmark`, then define openapi.yaml
-and implement following docs/architecture/workflow.md.
+and implement following architecture.md.
 ```
 
 ## Tech Stack

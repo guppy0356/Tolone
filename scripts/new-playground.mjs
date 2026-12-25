@@ -260,7 +260,7 @@ const appCss = `@import "tailwindcss";
 const viteEnvDts = `/// <reference types="vite/client" />
 `;
 
-// Placeholder until the first feature defines its endpoints and schemas (workflow step 1).
+// Placeholder until the first feature defines its endpoints and schemas.
 // It exists so generate:api can run at scaffold time and src/lib/api-client.ts resolves
 // ./api.gen from the first commit on.
 const openapiYaml = `openapi: 3.1.0
@@ -270,7 +270,6 @@ info:
 paths: {}
 `;
 
-// docs/architecture/setup.md § The API client
 const apiClient = `import ky, { HTTPError } from "ky";
 import { createApiClient, type Fetcher } from "./api.gen";
 
@@ -322,12 +321,11 @@ export { TypedStatusError } from "./api.gen";
 
 const mockHandlers = `import type { HttpHandler } from "msw";
 
-// Empty until src/openapi.yaml has its first endpoint: workflow step 13 adds handlers
-// built with the typed-http helper (docs/architecture/mocking.md#typed-handlers).
+// Empty until src/openapi.yaml has its first endpoint: handlers are then built with
+// the typed-http helper (./typed-http).
 export const handlers: HttpHandler[] = [];
 `;
 
-// docs/architecture/mocking.md § Typed handlers
 const mockTypedHttp = `import { http as mswHttp, HttpResponse, type HttpHandler, type JsonBodyType } from "msw";
 import { EndpointByMethod } from "../lib/api.gen";
 
@@ -432,7 +430,7 @@ console.log(`\nScaffolded playground: ${root}`);
 
 // Register the public directory so the root postinstall writes the MSW worker script into
 // it during the install below — a playground missing from this list never gets one, and
-// never gets it updated (docs/adr/0010-worker-script-sync-at-the-root.md).
+// never gets it updated (scripts/sync-msw-worker.mjs).
 const rootManifest = JSON.parse(readFileSync("package.json", "utf8"));
 rootManifest.msw.workerDirectory = [
   ...new Set([...rootManifest.msw.workerDirectory, join(root, "public")]),
@@ -444,8 +442,7 @@ console.log("\nInstalling dependencies...");
 execSync("pnpm install", { stdio: "inherit" });
 
 // Generate the contract module — src/lib/api.gen.ts and its sidecar — from the
-// placeholder contract, so api-client.ts typechecks before the first feature lands
-// (docs/architecture/setup.md § Contract and type generation).
+// placeholder contract, so api-client.ts typechecks before the first feature lands.
 console.log("\nGenerating the contract module...");
 execSync(`pnpm --filter @tolone/${name} generate:api`, { stdio: "inherit" });
 

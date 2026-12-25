@@ -5,8 +5,6 @@
 // so that hook throws on `path.resolve(undefined, ...)` and MSW's own catch discards it —
 // silently, which is how thirteen playgrounds drifted without anyone noticing. Running the
 // copy from the root project's own postinstall does not depend on INIT_CWD at all.
-//
-// docs/adr/0010-worker-script-sync-at-the-root.md
 
 import fs from "node:fs";
 import path from "node:path";

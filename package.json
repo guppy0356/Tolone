@@ -7,7 +7,8 @@
     "new:playground": "node scripts/new-playground.mjs",
     "dev": "pnpm --filter @tolone/* dev",
     "test": "pnpm -r test",
-    "check": "sh -c 'pnpm --filter \"@tolone/${1:?usage: pnpm check <playground>}\" typecheck && oxlint \"playgrounds/$1/src\" && pnpm --filter \"@tolone/$1\" build' --",
+    "lint": "sh -c 'oxlint \"playgrounds/${1:?usage: pnpm lint <playground>}/src\"' --",
+    "preflight": "sh -c 'pnpm --filter \"@tolone/${1:?usage: pnpm preflight <playground>}\" typecheck && pnpm lint \"$1\" && pnpm --filter \"@tolone/$1\" build' --",
     "postinstall": "node scripts/sync-msw-worker.mjs && playwright install chromium"
   },
   "devDependencies": {

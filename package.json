@@ -7,10 +7,12 @@
     "new:playground": "node scripts/new-playground.mjs",
     "dev": "pnpm --filter @tolone/* dev",
     "test": "pnpm -r test",
+    "check": "sh -c 'pnpm --filter \"@tolone/${1:?usage: pnpm check <playground>}\" typecheck && oxlint \"playgrounds/$1/src\" && pnpm --filter \"@tolone/$1\" build' --",
     "postinstall": "node scripts/sync-msw-worker.mjs && playwright install chromium"
   },
   "devDependencies": {
     "lefthook": "^2.3.3",
+    "oxlint": "^1.98.0",
     "playwright": "catalog:",
     "typescript": "catalog:"
   },

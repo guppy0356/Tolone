@@ -8,3 +8,8 @@ pre-commit:
           [ -d "$dir" ] || continue
           pnpm --filter "@tolone/$(basename "$dir")" exec tsc --noEmit -p . || exit 1
         done
+    # Only the staged files: older playgrounds still pass `[mutation.mutateAsync]` as a
+    # dependency, which react/exhaustive-deps rejects, and they are left as they were built.
+    lint:
+      glob: "playgrounds/**/*.{ts,tsx}"
+      run: pnpm exec oxlint {staged_files}

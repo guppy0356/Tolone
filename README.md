@@ -4,16 +4,16 @@
 詰めていくための pnpm monorepo。
 
 **成果物はアプリではなく [architecture.md](./architecture.md)。**
-`playgrounds/` の下の playground は、どれもガイドに負荷をかけるために作る小さな
-アプリケーションだ。フィルタが URL にある一覧、保存すると別の画面へ移るフォーム、
-2 つのリソースを同時に読むページなど。作っている途中で手が止まった所は、ガイドが
-はっきりしていなかった所になる。そこでガイドを直し、ときには決まりを取り下げる。
+`playgrounds/` の下の playground は、どれもガイドを試すために作る小さな
+アプリケーションだ。たとえば、フィルタが URL にある一覧、保存すると別の画面へ移る
+フォーム、2 つのリソースを同時に読むページがある。作っている途中で手が止まった所は、
+ガイドがはっきりしていなかった所だ。そこでガイドを直し、ときには決まりを取り下げる。
 
 ここから 2 つのことが決まる。
 
-- **どの playground もガイドより遅れている。いちばん新しいものも同じ。** それぞれは、
-  作った時点のガイドのスナップショットだ。ガイドから作り、playground を写さない。
-- **作っている途中で見つけた穴はガイドに書く。** コメントや注意書きには書かない。
+- **どの playground もガイドより遅れている。いちばん新しいものも同じ。** どれも
+  作った時点のガイドのスナップショットだ。ガイドを元に作り、playground は写さない。
+- **作っている途中で見つけたガイドの抜けはガイドに書く。** コメントや注意書きには書かない。
 
 ## アーキテクチャ
 
@@ -49,12 +49,12 @@ QueryClient やサーバーなしでテストできる。
 pnpm install
 ```
 
-npm の依存をインストールした後、ルートの `postinstall` が MSW の
+このコマンドは npm の依存をインストールする。続いてルートの `postinstall` が MSW の
 `mockServiceWorker.js` を各 playground の `public/` にコピーし、インストールされた
-Playwright が求める Chromium を `~/Library/Caches/ms-playwright/`（または OS ごとの
+Playwright が必要とする Chromium を `~/Library/Caches/ms-playwright/`（または OS ごとの
 キャッシュ）にダウンロードする。この Chromium はブラウザモードのテストで使う。
-lockfile の変更を pull した後は、もう一度実行する。Playwright が上がると新しい
-Chromium が必要になり、インストール時に取得される。
+lockfile の変更を pull した後は、もう一度実行する。Playwright のバージョンが上がると
+新しい Chromium が必要になり、インストール時に取得される。
 
 ## コマンド
 
@@ -72,8 +72,8 @@ jsdom は使わない）で動かす。`pnpm test` は両方を実行する。
 
 `new:playground` は、Vite アプリ、Storybook のプロジェクト 1 つ、最初の story、
 パスがまだ無い `src/openapi.yaml`、`src/lib/api-client.ts` に組み込んだ生成済みの
-クライアントを書き出す。あえて残してあるものが 3 つある。`@api` エイリアス、Vitest の
-`unit` プロジェクト、`react-hook-form` だ。
+クライアントを書き出す。あえて用意せず、作る側に任せているものが 3 つある。`@api`
+エイリアス、Vitest の `unit` プロジェクト、`react-hook-form` だ。
 
 ## Claude へのプロンプト例
 
@@ -95,10 +95,10 @@ architecture.md に従って実装してください。
 - React 19 + TypeScript
 - TanStack Query 5 + TanStack Router 1
 - Vite + TailwindCSS v4
-- MSW v3（モックのハンドラは、手書きの `typed-http` ヘルパーで契約に対して型付けする）
+- MSW v3（モックのハンドラは、手書きの `typed-http` ヘルパーで契約に合わせて型を付ける）
 - typed-openapi（`src/openapi.yaml` → zod スキーマと、検証付きのクライアント `src/lib/api.gen.ts`）
 - vite-plugin-checker（開発サーバーでの型検査）
-- ky（生成されたクライアントの下で HTTP を運ぶ）
+- ky（生成されたクライアントが HTTP 通信に使う）
 - react-hook-form + zod（フォームの検証）
 - Vitest（@storybook/addon-vitest と vitest-browser-react によるブラウザモード。jsdom は使わない）
 - Storybook 11 + Playwright（見た目のカタログ。各 story は `@storybook/addon-vitest` により、Chromium での描画スモークテストとしても走る）

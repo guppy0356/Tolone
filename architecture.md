@@ -2,7 +2,7 @@
 
 Container + Presentational Component。このファイルがガイドのすべて。
 
-## 形
+## 全体像
 
 ```
 API → Queries → Container (+ container hook) → Component (+ component hook)
@@ -15,7 +15,7 @@ hook を呼ぶためにあり、そのおかげで Component は props だけで
 
 ## レイヤー
 
-データが届く順に並べる。
+データが届く順に並べている。
 
 | レイヤー | ファイル | 役割 |
 |---|---|---|
@@ -23,15 +23,15 @@ hook を呼ぶためにあり、そのおかげで Component は props だけで
 | Queries | `src/api/{Resource}.queries.ts` | `queryOptions()` のファクトリ。クエリごとにキー、取得関数、共有オプションをまとめる |
 | Container hook | `{Page}.container.hook.ts` | サーバー状態。`useQuery` と `useMutation`。ページごとに 1 つ |
 | Route | `{Page}.route.ts` | ページの URL。パス、スプレッドで渡す route options、Container。最後に取り付ける |
-| URL schema | `{Page}.search.ts` | ページの search params の zod スキーマ。既定値はアドレスから取り除く。URL に状態を持つページだけ |
+| URL schema | `{Page}.search.ts` | ページの search params の zod スキーマ。既定値は URL から取り除く。URL に状態を持つページだけ |
 | Container | `{Page}.container.tsx` | container hook を呼び、URL を読み、フィールドを props として Component に渡す |
 | Component | `{Page}.component.tsx` | 描画、ローディング表示、ナビゲーション。component hook を呼ぶ |
 | Component hook | `{Page}.component.hook.ts` | ローカルの UI 状態、ハンドラ、メモ化した view model |
-| View model | `{Page}.view-model.ts` | 契約の型から表示用の形への純関数。変換に判断が含まれるときだけ |
+| View model | `{Page}.view-model.ts` | 契約の型を表示用の形に変える純関数。変換に判断が含まれるときだけ |
 | Form schema | `{Page}.schema.ts` | zod の検証スキーマとフォーム値の型。フォームを検証するページだけ |
 
 API と Queries は `src/api/` にあり、すべてのページで共有する。残りは
-`src/features/{feature}/{Page}/` にあり、そのページのものになる。
+`src/features/{feature}/{Page}/` にあり、そのページが持つ。
 
 ## データの流れ
 

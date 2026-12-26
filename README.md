@@ -1,7 +1,7 @@
 # Tolone
 
 1 つの React アーキテクチャ（Container + Presentational Component）を、実際に作りながら
-詰めていくための pnpm monorepo。
+詰めていくための pnpm のモノレポ。
 
 **成果物はアプリではなくガイド（[architecture.md](./architecture.md) と [layers/](./layers)）。**
 `playgrounds/` の下の playground は、どれもガイドを試すために作る小さな

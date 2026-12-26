@@ -12,6 +12,7 @@
 
 - container hook を呼ばない。`addTodo` は引数で受け取る。呼ぶと、Component が props だけで描画できなくなる。
 - この hook が持っていない値で呼べるアクションは包まない。たとえば行の削除は、props にある `todo.id` を渡すだけなので、Component が直接呼ぶ。
+- `handleSubmit` を `useCallback` で包まない。`newTitle` が変わるたびに作り直しになり、渡す先も `<form>` だけだからだ。
 
 ## Good
 

@@ -1,6 +1,15 @@
 # Container / 一覧ページ
 
-いつ使うか: URL がパスだけのページ。
+仕様: [一覧ページ](../list-page.md)
+
+## このレイヤーでやること
+
+- container hook を呼び、返ってきたフィールドを props として Component に渡す（[リストと追加フォームを表示する](../list-page.md#リストと追加フォームを表示する)）。container hook を呼ぶのはこのファイルだけ。そのおかげで Component は props だけで描画できる。
+- フィールドを 1 つずつ取り出して、1 つずつ props に渡す。Component に何が届くかがここに書いてある。
+
+## このレイヤーでやらないこと
+
+- 状態も分岐も持たない。入力中の値は component hook が、読み込み中の表示は Component が持つ。
 
 ## Good
 
@@ -15,9 +24,6 @@ export function TodoListContainer() {
 }
 ```
 
-理由:
+補足:
 
-- container hook を呼ぶのはこのファイルだけ。そのおかげで Component は props だけで描画できる。
-- フィールドを 1 つずつ取り出して、1 つずつ props に渡す。Component に何が届くかがここに書いてある。
-- 状態も分岐も持たない。入力中の値は component hook が、読み込み中の表示は Component が持つ。
 - このページでは URL から何も読まない。URL が `/todos` で固定だからだ。ID や絞り込みが URL にあるページでは、Container が `useParams` や `useSearch` で読む。

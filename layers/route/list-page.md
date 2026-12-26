@@ -1,6 +1,16 @@
 # Route / 一覧ページ
 
-いつ使うか: search params を持たないページ。
+仕様: [一覧ページ](../list-page.md)
+
+## このレイヤーでやること
+
+- `/todos` というパスと Container を結び付ける。ファイルの中身はパスと Container だけ。
+- `src/router.ts` に 1 行足して登録する。ページごとに 1 行。
+
+## このレイヤーでやらないこと
+
+- `loader` は書かない。データを取得するのは container hook。
+- `root.route.tsx` からこのファイルは取り込まない。このファイルが、`getParentRoute` のために `rootRoute` を取り込む。
 
 ## Good
 
@@ -34,9 +44,6 @@ declare module "@tanstack/react-router" {
 }
 ```
 
-理由:
+補足:
 
-- ファイルの中身はパスと Container だけ。search params が無いので、スプレッドで渡す route options は無い。
-- `loader` は書かない。データを取得するのは container hook。
-- `getParentRoute` のために `rootRoute` を取り込む。`root.route.tsx` からこのファイルは取り込まない。
-- `src/router.ts` に 1 行足して登録する。ページごとに 1 行。
+- search params が無いので、スプレッドで渡す route options は無い。

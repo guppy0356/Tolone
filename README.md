@@ -3,7 +3,7 @@
 1 つの React アーキテクチャ（Container + Presentational Component）を、実際に作りながら
 詰めていくための pnpm monorepo。
 
-**成果物はアプリではなく [architecture.md](./architecture.md)。**
+**成果物はアプリではなくガイド（[architecture.md](./architecture.md) と [layers/](./layers)）。**
 `playgrounds/` の下の playground は、どれもガイドを試すために作る小さな
 アプリケーションだ。たとえば、フィルタが URL にある一覧、保存すると別の画面へ移る
 フォーム、2 つのリソースを同時に読むページがある。作っている途中で手が止まった所は、
@@ -18,19 +18,11 @@
 ## アーキテクチャ
 
 ```
-API → Queries → Container (+ container.hook) → Component (+ component.hook)
+API → Queries → Container (+ container hook) → Component (+ component hook)
 ```
 
-リソースごとに 2 つあるキャッシュ層の共有ファイルは、最上位の `src/api/` に置き、
-`@api` エイリアスで import する。それ以外はすべてページが持つ。route ごとに
-`src/features/{feature-name}/{Page}/` というディレクトリを 1 つ作り、そのページの
-route、container、component と、それぞれの hook を入れる。
-
-Container は状態を持たない。Component の*外*から container hook を呼ぶためにある。
-そのおかげで Component は props だけで描画でき、Storybook のカタログに載せられ、
-QueryClient やサーバーなしでテストできる。
-
-レイヤーの表とデータの流れは [architecture.md](./architecture.md) にある。
+レイヤーの表とデータの流れは [architecture.md](./architecture.md) にある。レイヤーごとの
+Good サンプルは [layers/](./layers) にある。
 
 ## 構成
 
@@ -38,7 +30,8 @@ QueryClient やサーバーなしでテストできる。
 .
 ├── .claude/skills/           # このリポジトリの作業手順。必要なときに読み込まれる
 ├── AGENTS.md                 # コーディングエージェント向けの指示
-├── architecture.md           # ガイド。これだけを正とする
+├── architecture.md           # ガイド。レイヤーと、データがその間をどう流れるか
+├── layers/                   # ガイド。レイヤーごとの Good サンプル
 ├── playgrounds/              # 実験ごとに 1 つのアプリ (todo, blog, incident-board, …)
 └── scripts/new-playground.mjs
 ```
@@ -75,14 +68,10 @@ lint は oxlint で、React の hooks のルール 2 つ（`rules-of-hooks` と 
 かかる。古い playground には `[mutation.mutateAsync]` を依存配列に書いた箇所が残って
 いて、`pnpm lint` で `exhaustive-deps` の違反として出る。
 
-stories は見た目のカタログで、すべての状態を `args` で表し、`play` は書かない。
-振る舞いは `*.test.{ts,tsx}` に書き、Vitest のブラウザモード（Playwright の Chromium。
-jsdom は使わない）で動かす。`pnpm test` は両方を実行する。
-
 `new:playground` は、Vite アプリ、Storybook のプロジェクト 1 つ、最初の story、
 パスがまだ無い `src/openapi.yaml`、`src/lib/api-client.ts` に組み込んだ生成済みの
-クライアントを書き出す。あえて用意せず、作る側に任せているものが 3 つある。`@api`
-エイリアス、Vitest の `unit` プロジェクト、`react-hook-form` だ。
+クライアントを書き出す。あえて用意せず、作る側に任せているものが 2 つある。Vitest の
+`unit` プロジェクトと `react-hook-form` だ。
 
 ## Claude へのプロンプト例
 
@@ -96,7 +85,7 @@ jsdom は使わない）で動かす。`pnpm test` は両方を実行する。
 - タグで絞り込み
 
 `pnpm new:playground bookmark` で雛形を作り、openapi.yaml を定義して、
-architecture.md に従って実装してください。
+architecture.md と layers/ に従って実装してください。
 ```
 
 ## 技術スタック

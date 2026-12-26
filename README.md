@@ -1,18 +1,12 @@
 # Tolone
 
-1 つの React アーキテクチャ（Container + Presentational Component）を、実際に作りながら
-詰めていくための pnpm のモノレポ。
+1 つの React アーキテクチャ（Container + Presentational Component）を、実際に作りながら詰めていくための pnpm のモノレポ。
 
-**成果物はアプリではなくガイド（[architecture.md](./architecture.md) と [layers/](./layers)）。**
-`playgrounds/` の下の playground は、どれもガイドを試すために作る小さな
-アプリケーションだ。たとえば、フィルタが URL にある一覧、保存すると別の画面へ移る
-フォーム、2 つのリソースを同時に読むページがある。作っている途中で手が止まった所は、
-ガイドがはっきりしていなかった所だ。そこでガイドを直し、ときには決まりを取り下げる。
+**成果物はアプリではなくガイド（[architecture.md](./architecture.md) と [layers/](./layers)）。** `playgrounds/` の下の playground は、どれもガイドを試すために作る小さなアプリケーションだ。たとえば、フィルタが URL にある一覧、保存すると別の画面へ移るフォーム、2 つのリソースを同時に読むページがある。作っている途中で手が止まった所は、ガイドがはっきりしていなかった所だ。そこでガイドを直し、ときには決まりを取り下げる。
 
 ここから 2 つのことが決まる。
 
-- **どの playground もガイドより遅れている。いちばん新しいものも同じ。** どれも
-  作った時点のガイドのスナップショットだ。ガイドを元に作り、playground は写さない。
+- **どの playground もガイドより遅れている。いちばん新しいものも同じ。** どれも作った時点のガイドのスナップショットだ。ガイドを元に作り、playground は写さない。
 - **作っている途中で見つけたガイドの抜けはガイドに書く。** コメントや注意書きには書かない。
 
 ## アーキテクチャ
@@ -21,8 +15,7 @@
 API → Queries → Container (+ container hook) → Component (+ component hook)
 ```
 
-レイヤーの表とデータの流れは [architecture.md](./architecture.md) にある。レイヤーごとの
-Good サンプルは [layers/](./layers) にある。
+レイヤーの表とデータの流れは [architecture.md](./architecture.md) にある。レイヤーごとの Good サンプルは [layers/](./layers) にある。
 
 ## 構成
 
@@ -42,12 +35,7 @@ Good サンプルは [layers/](./layers) にある。
 pnpm install
 ```
 
-このコマンドは npm の依存をインストールする。続いてルートの `postinstall` が MSW の
-`mockServiceWorker.js` を各 playground の `public/` にコピーし、インストールされた
-Playwright が必要とする Chromium を `~/Library/Caches/ms-playwright/`（または OS ごとの
-キャッシュ）にダウンロードする。この Chromium はブラウザモードのテストで使う。
-lockfile の変更を pull した後は、もう一度実行する。Playwright のバージョンが上がると
-新しい Chromium が必要になり、インストール時に取得される。
+このコマンドは npm の依存をインストールする。続いてルートの `postinstall` が MSW の `mockServiceWorker.js` を各 playground の `public/` にコピーし、インストールされた Playwright が必要とする Chromium を `~/Library/Caches/ms-playwright/`（または OS ごとのキャッシュ）にダウンロードする。この Chromium はブラウザモードのテストで使う。lockfile の変更を pull した後は、もう一度実行する。Playwright のバージョンが上がると新しい Chromium が必要になり、インストール時に取得される。
 
 ## コマンド
 
@@ -63,15 +51,9 @@ pnpm preflight <name>                    # 型検査、lint、ビルドを順に
 pnpm new:playground <name>               # 新しい playground の雛形を作る
 ```
 
-lint は oxlint で、React の hooks のルール 2 つ（`rules-of-hooks` と `exhaustive-deps`）
-だけを検査する。コミット時には、コミットに含まれる playground の `.ts` と `.tsx` に
-かかる。古い playground には `[mutation.mutateAsync]` を依存配列に書いた箇所が残って
-いて、`pnpm lint` で `exhaustive-deps` の違反として出る。
+lint は oxlint で、React の hooks のルール 2 つ（`rules-of-hooks` と `exhaustive-deps`）だけを検査する。コミット時には、コミットに含まれる playground の `.ts` と `.tsx` にかかる。古い playground には `[mutation.mutateAsync]` を依存配列に書いた箇所が残っていて、`pnpm lint` で `exhaustive-deps` の違反として出る。
 
-`new:playground` は、Vite アプリ、Storybook のプロジェクト 1 つ、最初の story、
-パスがまだ無い `src/openapi.yaml`、`src/lib/api-client.ts` に組み込んだ生成済みの
-クライアントを書き出す。あえて用意せず、作る側に任せているものが 2 つある。Vitest の
-`unit` プロジェクトと `react-hook-form` だ。
+`new:playground` は、Vite アプリ、Storybook のプロジェクト 1 つ、最初の story、パスがまだ無い `src/openapi.yaml`、`src/lib/api-client.ts` に組み込んだ生成済みのクライアントを書き出す。あえて用意せず、作る側に任せているものが 2 つある。Vitest の `unit` プロジェクトと `react-hook-form` だ。
 
 ## Claude へのプロンプト例
 

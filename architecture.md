@@ -8,10 +8,7 @@ Container + Presentational Component。レイヤーごとの Good サンプル�
 API → Queries → Container (+ container hook) → Component (+ component hook)
 ```
 
-リソースごとに共有ファイルが 2 つある。その先はページごとに Container と Component が
-あり、それぞれ hook を 1 つ持つ。container hook はサーバー状態を持つ。component hook は
-ローカルの UI 状態を持つ。Container 自身は何も持たない。Component の外から container
-hook を呼ぶためにあり、そのおかげで Component は props だけで描画できる。
+リソースごとに共有ファイルが 2 つある。その先はページごとに Container と Component があり、それぞれ hook を 1 つ持つ。container hook はサーバー状態を持つ。component hook はローカルの UI 状態を持つ。Container 自身は何も持たない。Component の外から container hook を呼ぶためにあり、そのおかげで Component は props だけで描画できる。
 
 ## レイヤー
 
@@ -30,8 +27,7 @@ hook を呼ぶためにあり、そのおかげで Component は props だけで
 | View model | `{Page}.view-model.ts` | 契約の型を表示用の形に変える純関数。変換に判断が含まれるときだけ |
 | Form schema | `{Page}.schema.ts` | zod の検証スキーマとフォーム値の型。フォームを検証するページだけ |
 
-API と Queries は `src/api/` にあり、すべてのページで共有する。残りは
-`src/features/{feature}/{Page}/` にあり、そのページが持つ。
+API と Queries は `src/api/` にあり、すべてのページで共有する。残りは `src/features/{feature}/{Page}/` にあり、そのページが持つ。
 
 ## データの流れ
 
@@ -41,5 +37,4 @@ write   screen → component hook (+ form schema) → container-hook action → 
 url     Component (navigate, Link) → URL → Container (useParams, useSearch) → container hook params
 ```
 
-container hook のアクションは、Container を通って props として component hook に届く。
-component hook は container hook を呼ばず、Component の中でだけ呼ばれる。
+container hook のアクションは、Container を通って props として component hook に届く。component hook は container hook を呼ばず、Component の中でだけ呼ばれる。

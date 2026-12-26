@@ -20,4 +20,4 @@ export function TodoListContainer() {
 - container hook を呼ぶのはこのファイルだけ。そのおかげで Component は props だけで描画できる。
 - フィールドを 1 つずつ取り出して、1 つずつ props に渡す。Component に何が届くかがここに書いてある。
 - 状態も分岐も持たない。入力中の値は component hook が、読み込み中の表示は Component が持つ。
-- `useParams` も `useSearch` も呼ばない。このページの URL には変わる部分がない。
+- このページでは URL から何も読まない。URL が `/todos` で固定だからだ。ID や絞り込みが URL にあるページでは、Container が `useParams` や `useSearch` で読む。

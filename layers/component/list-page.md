@@ -1,6 +1,18 @@
 # Component / 一覧ページ
 
-いつ使うか: URL に状態を持たない一覧ページ。追加フォームが付く。
+仕様: [一覧ページ](../list-page.md)
+
+## このレイヤーでやること
+
+- Todo のリストと追加フォームを描画する（[リストと追加フォームを表示する](../list-page.md#リストと追加フォームを表示する)）。
+- component hook は、Container が描画するコンポーネント（`TodoListComponent`）で呼ぶ。入力中の値は、この hook が持つ。
+- `addTodo` は component hook に渡す（[タイトルを入力して追加する](../list-page.md#タイトルを入力して追加する)）。渡すタイトル（`newTitle`）を、component hook が持っているからだ。
+- `isPending` が `true` の間は、行の代わりに「読み込み中」を表示する（[読み込み中もフォームは使える](../list-page.md#読み込み中もフォームは使える)）。コンポーネント全体を読み込み中にする必要はない。切り替えるのは、取得したデータを使う部分だけにする。
+- 行は `TodoRows` に分けて `memo` で包む。入力欄に 1 文字打つたびに `TodoListComponent` は描き直されるが、`todos` が変わらない限り、`memo` が行の描き直しを飛ばす。
+
+## このレイヤーでやらないこと
+
+- component hook が持っていない値で呼べるアクションは、component hook に渡さない。たとえば行の削除は、props にある `todo.id` を渡すだけなので、Component が直接呼ぶ。
 
 ## Good
 
@@ -46,10 +58,6 @@ export function TodoListComponent({ todos, isPending, addTodo }: TodoListContain
 }
 ```
 
-理由:
+補足:
 
 - props の型は `TodoListContainerState` そのもの。container hook が返すフィールドをすべて使うので、型を書き直さない。
-- component hook は、Container が描画するコンポーネント（`TodoListComponent`）で呼ぶ。入力中の値は、この hook が持つ。
-- `addTodo` は component hook に渡す。入力中の値（`newTitle`）と組み合わせて使うからだ。画面の状態と組み合わせないアクションは、hook に渡さず、Component が直接呼ぶ。
-- `isPending` が `true` の間は、行の代わりに「読み込み中」を表示する。コンポーネント全体を読み込み中にする必要はない。切り替えるのは、取得したデータを使う部分だけにする。
-- 行は `TodoRows` に分けて `memo` で包む。入力欄に 1 文字打つたびに `TodoListComponent` は描き直されるが、`todos` が変わらない限り、`memo` が行の描き直しを飛ばす。

@@ -1,6 +1,6 @@
 # アーキテクチャ
 
-Container + Presentational Component。このファイルがガイドのすべて。
+Container + Presentational Component。レイヤーごとの Good サンプルは `layers/` にある。
 
 ## 全体像
 

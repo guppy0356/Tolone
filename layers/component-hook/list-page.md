@@ -1,6 +1,6 @@
 # Component hook / 一覧ページ
 
-いつ使うか: 一覧ページに、検証スキーマの要らない入力欄が 1 つあるとき。
+いつ使うか: 一覧ページに入力欄が 1 つあり、空かどうかを確かめるだけで足りるとき。
 
 ## Good
 
@@ -35,8 +35,8 @@ export function useTodoListComponent({ addTodo }: TodoListComponentParams): Todo
 
 理由:
 
-- 入力中の値（`newTitle`）はローカルの UI 状態なので、ここで `useState` に持つ。
-- `addTodo` は引数で受け取る。container hook を呼ばないので、この hook を呼ぶ Component は props だけで描画できる。
-- `handleSubmit` が入力を `CreateTodoInput` に変える。前後の空白を取り、空なら何もしない。
-- 追加が成功してから入力欄を空にする。失敗したときは入力が残る。
-- 戻り値の型は、名前を付けた `TodoListComponentState`。
+- 入力中の値（`newTitle`）は、この hook が `useState` で持つ。サーバーには無い、この画面だけの値（ローカルの UI 状態）だからだ。
+- `addTodo` は引数で受け取る。この hook は container hook を呼ばない。そのおかげで、Component は props だけで描画できる。
+- `handleSubmit` が、入力中の値を `addTodo` に渡す形（`CreateTodoInput`）に変える。前後の空白を取り、空なら送らない。
+- `await` で追加が終わるのを待ってから、入力欄を空にする。追加が失敗したときは次の行に進まないので、入力が残る。
+- 受け取るものと返すものの型に、名前を付ける（`TodoListComponentParams` と `TodoListComponentState`）。関数の中を読まなくても、何を受け取り何を返すかが分かる。

@@ -59,7 +59,7 @@ disable-model-invocation: true
 1. **依頼文を作る。** 埋め残しがあると失敗する。
 
    ```
-   python3 .claude/skills/run-harness/build.py <名前> キー=値 …
+   python3 .claude/skills/add-playground/build.py <名前> キー=値 …
    ```
 
    | `{{ }}` | 入れるもの |

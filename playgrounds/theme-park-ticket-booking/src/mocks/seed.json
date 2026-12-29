@@ -1,0 +1,85 @@
+{
+  "timeZone": "Asia/Tokyo",
+  "firstDayOffset": 0,
+  "lastDayOffset": 30,
+  "nextReservationNumber": 3,
+  "tickets": [
+    {
+      "id": "T1",
+      "name": "空飛ぶ鉱山列車",
+      "type": "優先入場",
+      "adultPrice": 1550,
+      "durationMinutes": 30,
+      "area": "鉱山の谷",
+      "description": "専用入口から乗り込み、渓谷を駆け抜ける列車で水晶の洞窟を探検します。",
+      "notes": ["身長110cm以上の方が対象です。", "開始時刻までに専用入口にお越しください。"]
+    },
+    {
+      "id": "T2",
+      "name": "海辺の音楽会",
+      "type": "ショー指定席",
+      "adultPrice": 2400,
+      "durationMinutes": 60,
+      "area": "貝がら劇場",
+      "description": "潮風を感じる屋外劇場で、楽団の生演奏を指定席から楽しめます。",
+      "notes": ["座席は自動で割り当てます。", "開演後は入場できません。"]
+    },
+    {
+      "id": "T3",
+      "name": "水晶の洞窟探訪",
+      "type": "ガイドツアー",
+      "adultPrice": 2400,
+      "durationMinutes": 45,
+      "area": "鉱山の谷",
+      "description": "ガイドと一緒に歩き、洞窟の奥で光る鉱石を観察します。",
+      "notes": ["滑りにくい靴でお越しください。"]
+    },
+    {
+      "id": "T4",
+      "name": "灯台レストランの晩餐",
+      "type": "食事付き",
+      "adultPrice": 3980,
+      "durationMinutes": 90,
+      "area": "港町",
+      "description": "海辺の灯台で、地元の野菜を使ったコース料理を楽しめます。",
+      "notes": ["食物アレルギーがある方は事前にご相談ください。"]
+    },
+    {
+      "id": "T5",
+      "name": "星空の散歩道",
+      "type": "ガイドツアー",
+      "adultPrice": 1200,
+      "durationMinutes": 40,
+      "area": "星見の丘",
+      "description": "展望台まで散策しながら季節の星座を探します。",
+      "notes": ["集合場所は丘のふもとの時計台です。"]
+    }
+  ],
+  "dailySlots": [
+    {"ticketId":"T1","startTime":"09:00","capacity":10,"otherGuests":10},
+    {"ticketId":"T1","startTime":"10:00","capacity":10,"otherGuests":8},
+    {"ticketId":"T1","startTime":"11:00","capacity":10,"otherGuests":5},
+    {"ticketId":"T1","startTime":"13:00","capacity":10,"otherGuests":4},
+    {"ticketId":"T1","startTime":"15:00","capacity":10,"otherGuests":9},
+    {"ticketId":"T2","startTime":"10:00","capacity":20,"otherGuests":12},
+    {"ticketId":"T2","startTime":"14:00","capacity":20,"otherGuests":0},
+    {"ticketId":"T3","startTime":"10:59","capacity":8,"otherGuests":1},
+    {"ticketId":"T3","startTime":"11:00","capacity":8,"otherGuests":2},
+    {"ticketId":"T3","startTime":"16:00","capacity":8,"otherGuests":6},
+    {"ticketId":"T4","startTime":"17:30","capacity":12,"otherGuests":12},
+    {"ticketId":"T4","startTime":"19:00","capacity":12,"otherGuests":12},
+    {"ticketId":"T5","startTime":"20:00","capacity":15,"otherGuests":4}
+  ],
+  "closedDays": [
+    {"ticketId":"T5","dayOffset":0},
+    {"ticketId":"T5","dayOffset":30}
+  ],
+  "otherGuestOverrides": [
+    {"ticketId":"T4","dayOffset":1,"startTime":"19:00","otherGuests":6},
+    {"ticketId":"T4","dayOffset":30,"startTime":"17:30","otherGuests":10}
+  ],
+  "reservations": [
+    {"id":"R1","ticketId":"T1","dayOffset":0,"startTime":"13:00","adults":1,"children":1,"amount":2320},
+    {"id":"R2","ticketId":"T2","dayOffset":1,"startTime":"10:00","adults":2,"children":1,"amount":6000}
+  ]
+}

@@ -1,0 +1,404 @@
+openapi: 3.1.0
+info:
+  title: テーマパーク有料チケット予約
+  version: 1.0.0
+  description: 日付は日本時間、金額は円、人数は3歳以下を除く。利用者はモック内の1人に固定する。
+paths:
+  /api/tickets:
+    get:
+      operationId: listTickets
+      summary: 指定日の開催チケットを検索する
+      parameters:
+        - name: date
+          in: query
+          description: 省略時は今日
+          schema:
+            $ref: '#/components/schemas/VisitDate'
+        - name: q
+          in: query
+          schema:
+            $ref: '#/components/schemas/Keyword'
+        - name: type
+          in: query
+          schema:
+            $ref: '#/components/schemas/TicketType'
+        - name: maxAdultPrice
+          in: query
+          schema:
+            $ref: '#/components/schemas/Yen'
+        - name: sort
+          in: query
+          schema:
+            $ref: '#/components/schemas/TicketSort'
+      responses:
+        '200':
+          description: 該当なしの場合も日付情報と空配列を返す
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketList'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '422':
+          $ref: '#/components/responses/InvalidDate'
+  /api/tickets/{ticketId}:
+    get:
+      operationId: getTicket
+      summary: チケットの詳細と指定日の全時間帯を取得する
+      parameters:
+        - name: ticketId
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id'
+        - name: date
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/VisitDate'
+      responses:
+        '200':
+          description: 開催のない日は slots が空
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/InvalidDate'
+  /api/reservations:
+    get:
+      operationId: listReservations
+      summary: 自分の未取消予約と合計金額を取得する
+      responses:
+        '200':
+          description: 利用日、開始時刻の昇順
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservationList'
+    post:
+      operationId: createReservation
+      summary: 予約を確定する
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservationInput'
+      responses:
+        '201':
+          description: 確定した予約
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reservation'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: DUPLICATE_RESERVATION、TIME_OVERLAP、RESERVATION_LIMIT、INSUFFICIENT_CAPACITY
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConflictError'
+        '415':
+          description: JSON 以外のリクエスト本文
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MediaTypeError'
+        '422':
+          description: 利用日または人数の違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookingValidationError'
+  /api/reservations/{reservationId}:
+    delete:
+      operationId: cancelReservation
+      summary: 自分の予約を取り消す
+      parameters:
+        - name: reservationId
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id'
+      responses:
+        '200':
+          description: 取り消した予約の識別子と取消後の残人数
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cancellation'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: 取消期限を過ぎている
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CancellationError'
+components:
+  responses:
+    BadRequest:
+      description: 必須項目の不足、形式または型の誤り
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/RequestError'
+    InvalidDate:
+      description: 予約可能な日付の範囲外
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/DateError'
+    NotFound:
+      description: 指定された対象が存在しない
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/NotFoundError'
+  schemas:
+    Id:
+      type: string
+      minLength: 1
+    VisitDate:
+      type: string
+      format: date
+      description: YYYY-MM-DD
+    LocalTime:
+      type: string
+      pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+    Keyword:
+      type: string
+    TicketType:
+      type: string
+      enum: [優先入場, ショー指定席, ガイドツアー, 食事付き]
+    TicketSort:
+      type: string
+      enum: [priceAsc, priceDesc, nameAsc]
+      default: priceAsc
+    Yen:
+      type: integer
+      minimum: 0
+    Count:
+      type: integer
+      minimum: 0
+    Ticket:
+      type: object
+      required: [id, name, type, adultPrice, durationMinutes, area]
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        name:
+          type: string
+        type:
+          $ref: '#/components/schemas/TicketType'
+        adultPrice:
+          $ref: '#/components/schemas/Yen'
+        durationMinutes:
+          type: integer
+          minimum: 1
+        area:
+          type: string
+    TicketSummary:
+      allOf:
+        - $ref: '#/components/schemas/Ticket'
+        - type: object
+          required: [soldOut]
+          properties:
+            soldOut:
+              type: boolean
+    TicketList:
+      type: object
+      required: [today, lastVisitDate, date, tickets]
+      properties:
+        today:
+          $ref: '#/components/schemas/VisitDate'
+        lastVisitDate:
+          $ref: '#/components/schemas/VisitDate'
+        date:
+          $ref: '#/components/schemas/VisitDate'
+        tickets:
+          type: array
+          items:
+            $ref: '#/components/schemas/TicketSummary'
+    Slot:
+      type: object
+      required: [startTime, endTime, capacity, remaining, status]
+      properties:
+        startTime:
+          $ref: '#/components/schemas/LocalTime'
+        endTime:
+          $ref: '#/components/schemas/LocalTime'
+        capacity:
+          type: integer
+          minimum: 1
+        remaining:
+          $ref: '#/components/schemas/Count'
+        status:
+          type: string
+          enum: [available, low, soldOut]
+    TicketDetail:
+      allOf:
+        - $ref: '#/components/schemas/Ticket'
+        - type: object
+          required: [date, description, childPrice, notes, slots]
+          properties:
+            date:
+              $ref: '#/components/schemas/VisitDate'
+            description:
+              type: string
+            childPrice:
+              $ref: '#/components/schemas/Yen'
+            notes:
+              type: array
+              items:
+                type: string
+            slots:
+              type: array
+              items:
+                $ref: '#/components/schemas/Slot'
+    ReservationInput:
+      type: object
+      additionalProperties: false
+      description: チケット、利用日、開始時刻で枠を特定する。合計1〜6人。人数の範囲違反は422。
+      required: [ticketId, date, startTime, adults, children]
+      properties:
+        ticketId:
+          $ref: '#/components/schemas/Id'
+        date:
+          $ref: '#/components/schemas/VisitDate'
+        startTime:
+          $ref: '#/components/schemas/LocalTime'
+        adults:
+          type: integer
+          minimum: 1
+          maximum: 6
+        children:
+          type: integer
+          minimum: 0
+          maximum: 5
+      oneOf:
+        - properties:
+            adults: {const: 1}
+        - properties:
+            adults: {const: 2}
+            children: {maximum: 4}
+        - properties:
+            adults: {const: 3}
+            children: {maximum: 3}
+        - properties:
+            adults: {const: 4}
+            children: {maximum: 2}
+        - properties:
+            adults: {const: 5}
+            children: {maximum: 1}
+        - properties:
+            adults: {const: 6}
+            children: {const: 0}
+    Reservation:
+      type: object
+      required: [id, ticketId, ticketName, date, startTime, endTime, adults, children, amount, cancellable]
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        ticketId:
+          $ref: '#/components/schemas/Id'
+        ticketName:
+          type: string
+        date:
+          $ref: '#/components/schemas/VisitDate'
+        startTime:
+          $ref: '#/components/schemas/LocalTime'
+        endTime:
+          $ref: '#/components/schemas/LocalTime'
+        adults:
+          type: integer
+          minimum: 1
+          maximum: 6
+        children:
+          type: integer
+          minimum: 0
+          maximum: 5
+        amount:
+          $ref: '#/components/schemas/Yen'
+        cancellable:
+          type: boolean
+    ReservationList:
+      type: object
+      required: [reservations, totalAmount]
+      properties:
+        reservations:
+          type: array
+          maxItems: 10
+          items:
+            $ref: '#/components/schemas/Reservation'
+        totalAmount:
+          $ref: '#/components/schemas/Yen'
+    Cancellation:
+      type: object
+      required: [reservationId, remaining]
+      properties:
+        reservationId:
+          $ref: '#/components/schemas/Id'
+        remaining:
+          $ref: '#/components/schemas/Count'
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+          minLength: 1
+          description: 日本語の理由
+    RequestError:
+      allOf:
+        - $ref: '#/components/schemas/Error'
+        - properties:
+            code: {const: INVALID_REQUEST}
+    MediaTypeError:
+      allOf:
+        - $ref: '#/components/schemas/Error'
+        - properties:
+            code: {const: JSON_REQUIRED}
+    DateError:
+      allOf:
+        - $ref: '#/components/schemas/Error'
+        - properties:
+            code: {const: DATE_OUT_OF_RANGE}
+    NotFoundError:
+      allOf:
+        - $ref: '#/components/schemas/Error'
+        - properties:
+            code: {enum: [TICKET_NOT_FOUND, SLOT_NOT_FOUND, RESERVATION_NOT_FOUND]}
+    BookingValidationError:
+      allOf:
+        - $ref: '#/components/schemas/Error'
+        - properties:
+            code: {enum: [DATE_OUT_OF_RANGE, INVALID_PARTY_SIZE, ADULT_REQUIRED]}
+    ConflictError:
+      allOf:
+        - $ref: '#/components/schemas/Error'
+        - oneOf:
+            - properties:
+                code: {enum: [DUPLICATE_RESERVATION, TIME_OVERLAP, RESERVATION_LIMIT]}
+            - required: [remaining]
+              properties:
+                code: {const: INSUFFICIENT_CAPACITY}
+                remaining:
+                  $ref: '#/components/schemas/Count'
+    CancellationError:
+      allOf:
+        - $ref: '#/components/schemas/Error'
+        - properties:
+            code: {const: CANCELLATION_CLOSED}

@@ -11,8 +11,8 @@ import sys
 
 # 写す節。(ノードの名前, 文書の中の見出し, PR の本文での見出し)
 SECTIONS = [
-    ("frontend", "迷った所", "迷った所（frontend）"),
-    ("implementation", "迷った所", "迷った所（implementation）"),
+    ("frontend", "ガイドで決まらなかった所", "ガイドで決まらなかった所（frontend）"),
+    ("implementation", "ガイドで決まらなかった所", "ガイドで決まらなかった所（implementation）"),
     ("implementation", "確かめられなかった受け入れ条件", "確かめられなかった受け入れ条件"),
 ]
 
@@ -36,8 +36,8 @@ def show(doc_id):
 
 
 def check():
-    text = "## 設計メモ\n\nメモ\n\n## 迷った所\n\n- 機能: 予約\n- 候補: A、B\n\n## 足した依存\n\nなし\n"
-    assert section(text, "迷った所") == "- 機能: 予約\n- 候補: A、B"
+    text = "## 設計メモ\n\nメモ\n\n## ガイドで決まらなかった所\n\n- 機能: 予約\n- 候補: A、B\n\n## 足した依存\n\nなし\n"
+    assert section(text, "ガイドで決まらなかった所") == "- 機能: 予約\n- 候補: A、B"
     assert section(text, "足した依存") == "なし"
     assert section(text, "無い見出し") is None
     print("ok")

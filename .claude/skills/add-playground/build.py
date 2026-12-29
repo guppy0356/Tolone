@@ -2,7 +2,7 @@
 
     python3 build.py <名前> キー=値 ...
 
-名前は theme、backend、frontend、implementation、evaluation のどれか。
+名前は theme、backend、frontend、implementation のどれか。
 埋まっていない {{ }} が残ると失敗する。
 """
 import os

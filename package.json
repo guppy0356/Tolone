@@ -13,7 +13,7 @@
   },
   "devDependencies": {
     "lefthook": "^2.3.3",
-    "oxlint": "^1.98.0",
+    "oxlint": "^1.99.0",
     "playwright": "catalog:",
     "typescript": "catalog:"
   },

@@ -2,20 +2,24 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { execSync } from "node:child_process";
 
-const name = process.argv[2];
+// `pnpm new:example <name>` passes --example and scaffolds under examples/ instead.
+const args = process.argv.slice(2);
+const base = args.includes("--example") ? "examples" : "playgrounds";
+const name = args.find((arg) => !arg.startsWith("--"));
 if (!name) {
-  console.error("Usage: pnpm new:playground <name>");
+  console.error("Usage: pnpm new:playground <name> | pnpm new:example <name>");
   process.exit(1);
 }
 
 const pascal = name.charAt(0).toUpperCase() + name.slice(1);
-const root = join("playgrounds", name);
+const root = join(base, name);
 if (!/^[a-z][a-z0-9-]*$/.test(name)) {
-  console.error("Playground name must be kebab-case: lowercase letters, digits and hyphens.");
+  console.error("The name must be kebab-case: lowercase letters, digits and hyphens.");
   process.exit(1);
 }
-if (existsSync(root)) {
-  console.error(`playgrounds/${name} already exists — pick another name.`);
+// An example starts from its README.md, so the directory alone does not count as taken.
+if (existsSync(join(root, "package.json"))) {
+  console.error(`${root} already exists — pick another name.`);
   process.exit(1);
 }
 
@@ -426,7 +430,7 @@ for (const [filePath, content] of files) {
   writeFileSync(filePath, content);
 }
 
-console.log(`\nScaffolded playground: ${root}`);
+console.log(`\nScaffolded: ${root}`);
 
 // Register the public directory so the root postinstall writes the MSW worker script into
 // it during the install below — a playground missing from this list never gets one, and
@@ -446,6 +450,6 @@ execSync("pnpm install", { stdio: "inherit" });
 console.log("\nGenerating the contract module...");
 execSync(`pnpm --filter @tolone/${name} generate:api`, { stdio: "inherit" });
 
-console.log(`\n✅ Playground "${name}" is ready!`);
+console.log(`\n✅ ${root} is ready!`);
 console.log(`   cd ${root}`);
 console.log(`   pnpm --filter @tolone/${name} dev`);

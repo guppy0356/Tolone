@@ -1,0 +1,28 @@
+# examples/ は手本なので、いつでも動くことをここで確かめる。playgrounds/ は対象にしない。
+name: examples
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      # pnpm の版は package.json の packageManager、Node の版は .tool-versions から読む。
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .tool-versions
+          cache: pnpm
+      # ルートの postinstall が、テストで使う Chromium も入れる。
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter "./examples/*" typecheck
+      - run: pnpm exec oxlint examples
+      - run: pnpm --filter "./examples/*" test

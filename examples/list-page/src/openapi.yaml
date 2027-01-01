@@ -1,0 +1,95 @@
+openapi: 3.1.0
+info:
+  title: やることリスト
+  version: 0.0.0
+paths:
+  /api/todos:
+    get:
+      summary: 登録した順に、すべての Todo を返す
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Todo"
+    post:
+      summary: Todo を登録する
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTodoInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Todo"
+  /api/todos/{todoId}:
+    patch:
+      summary: Todo を完了にする
+      parameters:
+        - name: todoId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateTodoInput"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Todo"
+        "404":
+          description: その Todo は無い
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+components:
+  schemas:
+    Todo:
+      type: object
+      required: [id, title, description, completed]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+          description: 書かれていないときは空文字
+        completed:
+          type: boolean
+    CreateTodoInput:
+      type: object
+      required: [title, description]
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+    UpdateTodoInput:
+      type: object
+      required: [completed]
+      properties:
+        completed:
+          type: boolean
+    ApiError:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
